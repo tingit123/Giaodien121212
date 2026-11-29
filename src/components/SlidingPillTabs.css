@@ -1,0 +1,89 @@
+/* Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039 */
+
+.u039-tabs-wrapper {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ux-surface, #FFFFFF);
+  box-shadow: 0 0 0 1px var(--ux-line, rgba(22,21,27,.09)), 0 6px 18px -8px var(--ux-shadow, rgba(40,30,80,.08));
+  scrollbar-width: none;
+}
+
+.u039-tabs-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.u039-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 999px;
+}
+
+.u039-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 80px);
+  border-radius: 999px;
+  background: var(--ux-ink, #16151B);
+  transform: translateX(var(--x, 0));
+  box-shadow: 0 8px 16px -10px var(--ux-shadow-strong, rgba(40,30,80,.3));
+  transition: transform .5s cubic-bezier(.34,1.45,.64,1), width .5s cubic-bezier(.34,1.45,.64,1);
+  pointer-events: none;
+}
+
+.u039-tab {
+  position: relative;
+  height: 38px;
+  border: 0;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ux-ink-2, #57535F);
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 1;
+  transition: color .35s cubic-bezier(.2,.8,.2,1);
+  outline: none;
+}
+
+.u039-tab:hover {
+  color: var(--ux-ink, #16151B);
+}
+
+.u039-tab[aria-selected="true"] {
+  color: #FFFFFF;
+}
+
+.u039-tab:focus-visible {
+  outline: 2px solid var(--ux-accent, #6A57F2);
+  outline-offset: 2px;
+}
+
+/* Row by row slide animation */
+.u039-slide-row {
+  transition: transform .55s cubic-bezier(.34,1.45,.64,1), opacity .35s cubic-bezier(.2,.8,.2,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u039-pill {
+    transition: none !important;
+  }
+  .u039-tab {
+    transition: none !important;
+  }
+  .u039-slide-row {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

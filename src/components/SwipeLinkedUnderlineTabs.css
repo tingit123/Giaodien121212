@@ -1,0 +1,230 @@
+/* Lucian UX/UI Prompt #048 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#048 */
+
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.u048-wrap{
+  position:relative;
+  width:100%;
+}
+.u048-tw{
+  position:relative;
+  width:100%;
+  border-bottom:1px solid var(--ux-line);
+}
+.u048-tw::before,
+.u048-tw::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:40px;
+  z-index:3;
+  pointer-events:none;
+  transition:opacity .3s var(--ux-ease);
+}
+.u048-tw::before{
+  left:0;
+  background:linear-gradient(90deg,var(--ux-surface),transparent);
+  opacity:var(--fl,0);
+}
+.u048-tw::after{
+  right:0;
+  background:linear-gradient(-90deg,var(--ux-surface),transparent);
+  opacity:var(--fr,0);
+}
+.u048-tabs{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.u048-tabs::-webkit-scrollbar{
+  display:none;
+}
+.u048-tab{
+  position:relative;
+  flex:none;
+  height:46px;
+  padding:0 15px;
+  border:0;
+  background:none;
+  font-family:'Inter', 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size:14.5px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:#263A4D;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  transition:color .2s var(--ux-ease);
+  user-select:none;
+}
+.u048-tab:hover{
+  color:#16151B;
+}
+.u048-tab[aria-selected="true"]{
+  color:#16151B;
+  font-weight:700;
+}
+:root[data-theme="dark"] .u048-tab{
+  color:rgba(244,240,232,.72);
+}
+:root[data-theme="dark"] .u048-tab:hover,
+:root[data-theme="dark"] .u048-tab[aria-selected="true"]{
+  color:#FFFFFF;
+}
+.u048-tab:focus-visible{
+  outline:2px solid var(--ux-accent);
+  outline-offset:-4px;
+  border-radius:10px;
+}
+.u048-line{
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:3px;
+  border-radius:3px 3px 0 0;
+  background:var(--ux-grad);
+  pointer-events:none;
+  z-index:2;
+  will-change:transform, width;
+}
+
+/* Swipe-Linked Horizontal Pages Viewport (Prompt #048) */
+.u048-pages-viewport {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+.u048-pages-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.u048-pages-viewport.drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.u048-page-panel {
+  flex: none;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  min-height: calc(100vh - 140px);
+  transition: opacity 0.35s ease;
+}
+
+.u048-page-panel.is-inactive {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.u048-page-panel.is-active,
+.u048-page-panel.is-adjacent {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .u048-tw::before,
+  .u048-tw::after,
+  .u048-tab,
+  .u048-line{
+    transition:none!important;
+    animation:none!important;
+  }
+}

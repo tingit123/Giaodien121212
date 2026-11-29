@@ -1,0 +1,290 @@
+/* Lucian UX/UI Prompt #444 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#444 */
+
+.u444 {
+  --ux-page: #F4F2EE;
+  --ux-surface: #FFFFFF;
+  --ux-surface-2: #F5F3EF;
+  --ux-surface-3: #EAE7E1;
+  --ux-ink: #16151B;
+  --ux-ink-2: #57535F;
+  --ux-ink-3: #8E8A97;
+  --ux-line: rgba(22, 21, 27, 0.08);
+  --ux-line-2: rgba(22, 21, 27, 0.16);
+  --ux-accent: #6A57F2;
+  --ux-accent-2: #2F8FE0;
+  --ux-accent-soft: rgba(106, 87, 242, 0.12);
+  --ux-accent-ink: #FFFFFF;
+  --ux-mint: #119C72;
+  --ux-warn: #D6731E;
+  --ux-danger: #D93A55;
+  --ux-glass: rgba(255, 255, 255, 0.58);
+  --ux-glass-line: rgba(255, 255, 255, 0.85);
+  --ux-shadow: rgba(40, 30, 80, 0.14);
+  --ux-shadow-strong: rgba(40, 30, 80, 0.3);
+  --ux-grad: linear-gradient(120deg, #7B61FF, #3D8BFF 55%, #1FB89A);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+  width: 100%;
+  position: relative;
+  user-select: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .u444 {
+    --ux-page: #07080D;
+    --ux-surface: #13141C;
+    --ux-surface-2: #1A1B25;
+    --ux-surface-3: #252632;
+    --ux-ink: #F4F0E8;
+    --ux-ink-2: rgba(244, 240, 232, 0.68);
+    --ux-ink-3: rgba(244, 240, 232, 0.42);
+    --ux-line: rgba(255, 255, 255, 0.08);
+    --ux-line-2: rgba(255, 255, 255, 0.16);
+    --ux-accent: #B7A4FF;
+    --ux-accent-2: #7DB4FF;
+    --ux-accent-soft: rgba(183, 164, 255, 0.15);
+    --ux-accent-ink: #0B0C12;
+    --ux-mint: #7EE8C0;
+    --ux-warn: #FFB26B;
+    --ux-danger: #FF7D8C;
+    --ux-glass: rgba(255, 255, 255, 0.07);
+    --ux-glass-line: rgba(255, 255, 255, 0.18);
+    --ux-shadow: rgba(0, 0, 0, 0.45);
+    --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+  }
+}
+
+:root[data-theme="dark"] .u444 {
+  --ux-page: #07080D;
+  --ux-surface: #13141C;
+  --ux-surface-2: #1A1B25;
+  --ux-surface-3: #252632;
+  --ux-ink: #F4F0E8;
+  --ux-ink-2: rgba(244, 240, 232, 0.68);
+  --ux-ink-3: rgba(244, 240, 232, 0.42);
+  --ux-line: rgba(255, 255, 255, 0.08);
+  --ux-line-2: rgba(255, 255, 255, 0.16);
+  --ux-accent: #B7A4FF;
+  --ux-accent-2: #7DB4FF;
+  --ux-accent-soft: rgba(183, 164, 255, 0.15);
+  --ux-accent-ink: #0B0C12;
+  --ux-mint: #7EE8C0;
+  --ux-warn: #FFB26B;
+  --ux-danger: #FF7D8C;
+  --ux-glass: rgba(255, 255, 255, 0.07);
+  --ux-glass-line: rgba(255, 255, 255, 0.18);
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+}
+
+/* Horizontal grid container with 4 even columns */
+.u444-st {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 639px) {
+  .u444-st {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 10px;
+  }
+}
+
+/* Horizontal connecting lines between nodes */
+.u444-ln {
+  position: absolute;
+  top: 18px;
+  height: 3px;
+  background: var(--ux-line-2);
+  z-index: 1;
+  border-radius: 99px;
+  overflow: hidden;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 639px) {
+  .u444-ln {
+    display: none;
+  }
+}
+
+.u444-ln i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ux-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ux-ease) var(--d, 0s);
+}
+
+.u444-ln.is-on i {
+  transform: scaleX(1);
+}
+
+/* Step Column */
+.u444-s {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Node Button */
+.u444-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--ux-line-2);
+  background: var(--ux-surface);
+  color: var(--ux-ink-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  position: relative;
+  transition: border-color 0.3s var(--ux-ease), background 0.3s var(--ux-ease), color 0.3s var(--ux-ease), transform 0.2s var(--ux-ease), box-shadow 0.3s var(--ux-ease);
+  padding: 0;
+  outline: none;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.u444-dot b {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  transition: opacity 0.2s var(--ux-ease), transform 0.2s var(--ux-ease);
+}
+
+.u444-dot b.is-text {
+  font-size: 10px;
+  letter-spacing: -0.2px;
+  text-transform: uppercase;
+}
+
+.u444-dot svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.25s var(--ux-ease) var(--d, 0s), transform 0.25s var(--ux-spring) var(--d, 0s);
+}
+
+/* Current Step */
+.u444-s.is-cur .u444-dot {
+  border-color: var(--ux-accent);
+  color: var(--ux-accent);
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 4px var(--ux-accent-soft);
+  animation: u444-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes u444-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--ux-accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(106, 87, 242, 0.25);
+  }
+}
+
+/* Done Step */
+.u444-s.is-done .u444-dot {
+  background: var(--ux-accent);
+  border-color: var(--ux-accent);
+  color: var(--ux-accent-ink);
+}
+
+.u444-s.is-done .u444-dot b {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.u444-s.is-done .u444-dot svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Vertical Connecting Stem Line (Nối thẳng đứng xuống card) */
+.u444-stem {
+  width: 2px;
+  height: 14px;
+  background: var(--ux-line-2);
+  margin: 0 auto;
+  transition: background-color 0.3s var(--ux-ease);
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+
+.u444-s.is-cur .u444-stem,
+.u444-s.is-done .u444-stem {
+  background: var(--ux-accent);
+}
+
+/* Card Body below the stem */
+.u444-card {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 18px;
+  border: 1px solid var(--ux-line);
+  background: rgba(245, 243, 239, 0.5);
+  padding: 14px 12px;
+  text-align: left;
+  transition: all 0.25s var(--ux-ease);
+  box-sizing: border-box;
+}
+
+.u444-s.is-cur .u444-card {
+  border-color: rgba(106, 87, 242, 0.35);
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px -6px rgba(106, 87, 242, 0.12);
+}
+
+.u444-s.is-done .u444-card {
+  border-color: rgba(17, 156, 114, 0.25);
+  background: rgba(17, 156, 114, 0.03);
+}
+
+/* Visually Hidden live region */
+.u444-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .u444 *,
+  .u444-ln i,
+  .u444-dot svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}

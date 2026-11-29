@@ -1,0 +1,248 @@
+/* Lucian UX/UI Prompt #031 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#031 */
+
+.u031-f {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+}
+
+.u031-f *, .u031-f *::before, .u031-f *::after {
+  box-sizing: border-box;
+}
+
+.u031-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ux-surface-2, #F5F3EF);
+  color: var(--ux-ink, #16151B);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--ux-line, rgba(22,21,27,.09));
+  transition: box-shadow .25s cubic-bezier(.2,.8,.2,1), background-color .25s ease;
+}
+
+.u031-btn:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ux-line-2, rgba(22,21,27,.17));
+  background: #FFFFFF;
+}
+
+.u031-f.is-ok .u031-btn {
+  background: var(--ux-surface, #FFFFFF);
+  box-shadow: inset 0 0 0 1.5px var(--ux-mint, #119C72), 0 0 0 5px rgba(17, 156, 114, 0.14);
+}
+
+.u031-f.is-ok .u031-btn:hover {
+  background: var(--ux-surface, #FFFFFF);
+  box-shadow: inset 0 0 0 1.5px var(--ux-mint, #119C72), 0 0 0 6px rgba(17, 156, 114, 0.22);
+}
+
+.u031-btn:focus-visible,
+.u031-f.is-open .u031-btn,
+.u031-f.is-ok.is-open .u031-btn {
+  outline: 0;
+  background: var(--ux-surface, #FFFFFF);
+  box-shadow: inset 0 0 0 2px var(--ux-accent, #6A57F2), 0 0 0 5px var(--ux-accent-soft, rgba(106,87,242,.12));
+}
+
+.u031-f.no-badge .u031-btn {
+  padding: 8px 16px;
+  min-height: 48px;
+  gap: 8px;
+}
+
+.u031-f.no-badge .u031-o {
+  padding: 0 14px;
+  gap: 8px;
+}
+
+.u031-flag {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .02em;
+  color: #fff;
+  background: var(--c, linear-gradient(140deg, #6A57F2, #3D8BFF));
+  box-shadow: 0 2px 6px -1px rgba(0,0,0,.15);
+}
+
+.u031-v {
+  flex: 1;
+  min-width: 0;
+}
+
+.u031-v b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 750;
+  color: var(--ux-ink, #16151B);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u031-v b.is-placeholder {
+  color: var(--ux-ink-3, #8E8A97);
+  font-weight: 500;
+}
+
+.u031-v small {
+  display: block;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--ux-ink-2, #57535F);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u031-car {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: var(--ux-ink-3, #8E8A97);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .45s cubic-bezier(.34,1.45,.64,1);
+}
+
+.u031-btn[aria-expanded="true"] .u031-car {
+  transform: rotate(180deg);
+  stroke: var(--ux-accent, #6A57F2);
+}
+
+/* Dropdown Listbox */
+.u031-list {
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 20px;
+  background: var(--ux-surface, #FFFFFF);
+  box-shadow: 0 0 0 1px var(--ux-line-2, rgba(22,21,27,.17)), 0 28px 56px -24px var(--ux-shadow-strong, rgba(40,30,80,.3));
+  transform-origin: 50% 0;
+  outline: none;
+  opacity: 0;
+  transform: translateY(-6px) scaleY(.92);
+  visibility: hidden;
+  transition: opacity .2s cubic-bezier(.2,.8,.2,1), transform .4s cubic-bezier(.34,1.45,.64,1), visibility 0s .4s;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.u031-list.is-open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity .2s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.34,1.45,.64,1);
+}
+
+/* Gliding highlight bar */
+.u031-hl {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--ux-surface-2, #F5F3EF);
+  transform: translateY(calc(var(--i, 0) * 44px));
+  transition: transform .35s cubic-bezier(.34,1.45,.64,1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Option item */
+.u031-o {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ux-ink, #16151B);
+  z-index: 1;
+  transition: color .15s ease;
+}
+
+.u031-f.no-badge .u031-btn {
+  padding: 8px 16px;
+  min-height: 48px;
+  gap: 8px;
+}
+
+.u031-f.no-badge .u031-o {
+  padding: 0 14px;
+  gap: 8px;
+}
+
+.u031-flag {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.u031-o b {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u031-o small {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ux-ink-2, #57535F);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u031-ck {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: var(--ux-accent, #6A57F2);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .2s, transform .4s cubic-bezier(.34,1.45,.64,1);
+}
+
+.u031-o[aria-selected="true"] .u031-ck {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u031-btn, .u031-car, .u031-list, .u031-hl, .u031-ck {
+    transition: none !important;
+  }
+}

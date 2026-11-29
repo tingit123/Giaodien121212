@@ -1,0 +1,342 @@
+/* Lucian UX/UI Prompt #096 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#096 */
+
+.u096-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  font-family: inherit;
+  user-select: none;
+}
+
+.u096-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.u096-meta-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.u096-metric-val {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.u096-total-num {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--ux-ink, #16151b);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.u096-total-unit {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ux-ink-3, #8e8a97);
+}
+
+/* 2-Row Period Comparison Card with Year Column & 4 Industries (as user requested) */
+.u096-period-table-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ux-surface-2, #f5f3ef);
+  border: 1px solid rgba(22, 21, 27, 0.08);
+  border-radius: 16px;
+  padding: 6px 12px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.u096-table-header-row {
+  display: grid;
+  grid-template-columns: 62px repeat(4, minmax(70px, 1fr));
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(22, 21, 27, 0.08);
+}
+
+.u096-th {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 750;
+  color: var(--ux-ink-2, #57535f);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.u096-th-year {
+  justify-content: flex-start;
+  padding-left: 2px;
+  color: var(--ux-ink-3, #8e8a97);
+  font-weight: 800;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.u096-th-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.u096-table-data-row {
+  display: grid;
+  grid-template-columns: 62px repeat(4, minmax(70px, 1fr));
+  align-items: center;
+  padding: 3px 0;
+}
+
+.u096-table-data-row + .u096-table-data-row {
+  border-top: 1px dashed rgba(22, 21, 27, 0.06);
+}
+
+.u096-td-year {
+  font-size: 11px;
+  font-weight: 850;
+  color: #6a57f2;
+  text-align: left;
+  padding-left: 2px;
+  white-space: nowrap;
+}
+
+.u096-td {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ux-ink, #16151b);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Chart Canvas Wrapper */
+.u096-chart-area {
+  position: relative;
+  width: 100%;
+  height: 255px;
+  touch-action: none;
+  outline: none;
+}
+
+.u096-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Base paths (the gray/muted path outside or full curve) */
+.u096-base-path {
+  fill: none;
+  stroke: var(--ux-ink-3, #8e8a97);
+  stroke-opacity: 0.22;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-opacity 0.25s ease;
+}
+
+/* Vibrant clipped paths */
+.u096-line-path {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease, opacity 0.3s ease;
+}
+
+/* Vertical guide line column tracking scrubber */
+.u096-cur-col {
+  stroke: #475569;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.85;
+}
+
+/* Range Curtain overlay for unselected outside areas */
+.u096-curtain {
+  fill: rgba(244, 242, 238, 0.72);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+/* Draggable Handles directly on Chart 2 sides (clean lines, labels at bottom) */
+.u096-edge-handle {
+  cursor: ew-resize;
+  pointer-events: all;
+  transition: filter 0.15s ease;
+}
+
+.u096-edge-handle:hover,
+.u096-edge-handle.is-active {
+  filter: drop-shadow(0 0 6px rgba(106, 87, 242, 0.45));
+}
+
+.u096-handle-line {
+  stroke: #6a57f2;
+  stroke-width: 2.5;
+}
+
+/* Clean pill badge at the bottom of each vertical line */
+.u096-handle-bottom-badge {
+  fill: #6a57f2;
+  rx: 5px;
+  ry: 5px;
+}
+
+.u096-handle-bottom-text {
+  fill: #ffffff;
+  font-size: 9.5px;
+  font-weight: 850;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* Slim Timeline Slider Track under the chart (no clutter, pure drag track) */
+.u096-brush-bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  padding: 6px 12px 6px;
+  background: var(--ux-surface-2, #f5f3ef);
+  border: 1px solid rgba(22, 21, 27, 0.08);
+  border-radius: 14px;
+}
+
+.u096-brush-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.u096-brush-track {
+  position: relative;
+  height: 18px;
+  background: rgba(22, 21, 27, 0.06);
+  border-radius: 8px;
+  overflow: visible;
+  touch-action: none;
+}
+
+.u096-brush-active-window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(106, 87, 242, 0.15);
+  border-top: 2px solid #6a57f2;
+  border-bottom: 2px solid #6a57f2;
+  cursor: grab;
+}
+
+.u096-brush-active-window:active {
+  cursor: grabbing;
+}
+
+.u096-brush-thumb {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 16px;
+  margin-left: -8px;
+  background: #6a57f2;
+  border: 2px solid #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(106, 87, 242, 0.35);
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: transform 0.1s ease;
+}
+
+.u096-brush-thumb:hover {
+  transform: scale(1.15);
+}
+
+.u096-brush-thumb::before {
+  content: "";
+  width: 2px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1px;
+}
+
+.u096-brush-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ux-ink-3, #8e8a97);
+}
+
+/* Legend items */
+.u096-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(22, 21, 27, 0.08);
+}
+
+.u096-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ux-ink-2, #57535f);
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 7px;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.u096-legend-item:hover {
+  background: var(--ux-surface-2, #f5f3ef);
+}
+
+.u096-legend-item.is-focused {
+  background: var(--ux-surface, #ffffff);
+  border-color: rgba(22, 21, 27, 0.14);
+  box-shadow: 0 2px 6px -2px rgba(40, 30, 80, 0.12);
+  color: var(--ux-ink, #16151b);
+}
+
+.u096-legend-item.is-dimmed {
+  opacity: 0.38;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u096-container,
+  .u096-container * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

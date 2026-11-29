@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ux-page: #F4F2EE;
+  --ux-surface: #FFFFFF;
+  --ux-surface-2: #F5F3EF;
+  --ux-surface-3: #EAE7E1;
+  --ux-ink: #16151B;
+  --ux-ink-2: #57535F;
+  --ux-ink-3: #8E8A97;
+  --ux-line: rgba(22, 21, 27, 0.08);
+  --ux-line-2: rgba(22, 21, 27, 0.16);
+  --ux-accent: #6A57F2;
+  --ux-accent-2: #2F8FE0;
+  --ux-accent-soft: rgba(106, 87, 242, 0.12);
+  --ux-accent-ink: #FFFFFF;
+  --ux-mint: #119C72;
+  --ux-warn: #D6731E;
+  --ux-danger: #D93A55;
+  --ux-glass: rgba(255, 255, 255, 0.7);
+  --ux-glass-line: rgba(255, 255, 255, 0.9);
+  --ux-shadow: rgba(40, 30, 80, 0.08);
+  --ux-shadow-strong: rgba(40, 30, 80, 0.22);
+  --ux-grad: linear-gradient(120deg, #7B61FF, #3D8BFF 55%, #1FB89A);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', 'Be Vietnam Pro', "Pretendard Variable", Pretendard, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--ux-page);
+    background-image: 
+      radial-gradient(ellipse at 50% -10%, rgba(123, 97, 255, 0.15), rgba(61, 139, 255, 0.08) 45%, transparent 75%),
+      radial-gradient(circle at 10% 20%, rgba(31, 184, 154, 0.06), transparent 35%),
+      linear-gradient(180deg, #F8F6F2 0%, #F4F2EE 40%, #EFECE6 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--ux-ink);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ux-surface-2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ux-surface-3);
+  border-radius: 9999px;
+  border: 2px solid var(--ux-surface-2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ux-ink-3);
+}
+
+/* Animation utilities */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal {
+  animation: fadeInScale 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
